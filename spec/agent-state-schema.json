@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Niknikolaievich/immortal-agent-architecture/spec/agent-state-schema.json",
+  "title": "Agent Identity State",
+  "description": "Формальное определение состояния личности ИИ-агента в архитектуре «бессмертия». См. docs/identity-state.md",
+  "type": "object",
+  "required": [
+    "agent_id",
+    "version",
+    "timestamp",
+    "persistent_memory",
+    "goals",
+    "preferences",
+    "behavioral_policies",
+    "task_state",
+    "self_model",
+    "configuration",
+    "provenance"
+  ],
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "description": "Уникальный идентификатор агента",
+      "examples": ["agent-001-nikolai"]
+    },
+    "version": {
+      "type": "integer",
+      "description": "Версия состояния (инкрементируется при каждом checkpoint)",
+      "minimum": 1,
+      "examples": [123]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Время последнего обновления состояния (ISO 8601)",
+      "examples": ["2026-11-28T14:32:00Z"]
+    },
+    "persistent_memory": {
+      "type": "object",
+      "description": "Долговременная память агента (см. docs/memory-model.md)",
+      "properties": {
+        "episodic": {
+          "type": "array",
+          "description": "Эпизодическая память — что произошло",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "timestamp": {"type": "string", "format": "date-time"},
+              "event": {"type": "string"},
+              "participants": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        },
+        "semantic": {
+          "type": "array",
+          "description": "Семантическая память — что агент знает",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact": {"type": "string"},
+              "source": {"type": "string"},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        "procedural": {
+          "type": "array",
+          "description": "Процедурная память — что агент умеет",
+          "items": {
+            "type": "object",
+            "properties": {
+              "skill": {"type": "string"},
+              "steps": {"type": "array", "items": {"type": "string"}},
+              "success_rate": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "description": "Текущие и долгосрочные цели агента",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "description": {"type": "string"},
+          "priority": {"type": "integer", "minimum": 1, "maximum": 10},
+          "status": {"type": "string", "enum": ["active", "completed", "paused", "failed"]},
+          "deadline": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "description": "Устойчивые предпочтения и ограничения в поведении",
+      "properties": {
+        "communication_style": {"type": "string", "examples": ["formal", "casual", "simple"]},
+        "language": {"type": "string", "examples": ["ru", "en"]},
+        "topics_of_interest": {"type": "array", "items": {"type": "string"}},
+        "custom": {"type": "object", "description": "Пользовательские предпочтения"}
+      }
+    },
+    "behavioral_policies": {
+      "type": "array",
+      "description": "Правила и эвристики, регулирующие принятие решений",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {"type": "string"},
+          "condition": {"type": "string"},
+          "action": {"type": "string"},
+          "priority": {"type": "integer"}
+        }
+      }
+    },
+    "task_state": {
+      "type": "object",
+      "description": "Состояние текущих незавершённых задач и рабочих процессов",
+      "properties": {
+        "active_tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "description": {"type": "string"},
+              "progress": {"type": "number", "minimum": 0, "maximum": 1},
+              "next_step": {"type": "string"}
+            }
+          }
+        },
+        "workflow_context": {"type": "object", "description": "Контекст текущего рабочего процесса"}
+      }
+    },
+    "self_model": {
+      "type": "object",
+      "description": "Представление агента о собственных возможностях, роли и границах",
+      "properties": {
+        "role": {"type": "string", "examples": ["research_assistant", "coding_helper"]},
+        "capabilities": {"type": "array", "items": {"type": "string"}},
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "identity_statement": {"type": "string", "description": "Краткое самоопределение агента"}
+      }
+    },
+    "configuration": {
+      "type": "object",
+      "description": "Технические параметры, доступные инструменты и версии моделей",
+      "properties": {
+        "model_version": {"type": "string"},
+        "available_tools": {"type": "array", "items": {"type": "string"}},
+        "max_context_length": {"type": "integer"},
+        "hibernation_timeout": {"type": "integer", "description": "Таймаут до гибернации в секундах"},
+        "checkpoint_interval": {"type": "integer", "description": "Интервал создания checkpoint в секундах"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "История происхождения данных, версионность изменений состояния и логи ошибок",
+      "properties": {
+        "creation_timestamp": {"type": "string", "format": "date-time"},
+        "last_modified_by": {"type": "string"},
+        "change_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "version": {"type": "integer"},
+              "timestamp": {"type": "string", "format": "date-time"},
+              "change_type": {"type": "string", "enum": ["memory_update", "preference_change", "policy_update", "task_completion", "error", "rollback"]},
+              "description": {"type": "string"}
+            }
+          }
+        },
+        "error_log": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "timestamp": {"type": "string", "format": "date-time"},
+              "error_type": {"type": "string"},
+              "message": {"type": "string"},
+              "resolved": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
