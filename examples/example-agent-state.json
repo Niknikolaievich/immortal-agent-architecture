@@ -1,0 +1,120 @@
+{
+  "$schema": "../spec/agent-state-schema.json",
+  "agent_id": "agent-001-nikolai",
+  "version": 124,
+  "timestamp": "2026-11-30T14:32:00Z",
+  "persistent_memory": {
+    "episodic": [
+      {
+        "id": "ep-20261130-001",
+        "timestamp": "2026-11-30T14:00:00Z",
+        "event": "Пользователь попросил создать JSON-схему состояния агента",
+        "participants": ["user_nikolai", "agent_001"]
+      }
+    ],
+    "semantic": [
+      {
+        "fact": "Fault tolerance — это способность системы продолжать работу при отказе компонентов",
+        "source": "recovery.md",
+        "confidence": 0.95
+      },
+      {
+        "fact": "Пользователь Николай — независимый исследователь, автор проекта Immortal Agent Architecture",
+        "source": "user_profile",
+        "confidence": 1.0
+      }
+    ],
+    "procedural": [
+      {
+        "skill": "Создание файлов в GitHub через веб-интерфейс",
+        "steps": ["Нажать Add file", "Ввести путь с слэшем для создания папки", "Вставить текст", "Закоммитить"],
+        "success_rate": 1.0
+      }
+    ]
+  },
+  "goals": [
+    {
+      "id": "goal-001",
+      "description": "Закрыть все 9 пунктов рецензии ChatGPT",
+      "priority": 10,
+      "status": "active",
+      "deadline": "2026-12-31T23:59:59Z"
+    }
+  ],
+  "preferences": {
+    "communication_style": "simple",
+    "language": "ru",
+    "topics_of_interest": ["AI architecture", "fault tolerance", "cognitive science"],
+    "custom": {
+      "dislikes_long_dry_texts": true,
+      "prefers_step_by_step_instructions": true
+    }
+  },
+  "behavioral_policies": [
+    {
+      "rule": "Не использовать биологические аналогии как научное доказательство",
+      "condition": "При описании архитектурных решений",
+      "action": "Добавлять дисклеймер о концептуальных метафорах",
+      "priority": 10
+    },
+    {
+      "rule": "Сохранять эмоциональность в разделе Vision",
+      "condition": "При редактировании README",
+      "action": "Не удалять философские отступления автора",
+      "priority": 8
+    }
+  ],
+  "task_state": {
+    "active_tasks": [
+      {
+        "id": "task-042",
+        "description": "Создание example-agent-state.json",
+        "progress": 0.5,
+        "next_step": "Валидация JSON против схемы"
+      }
+    ],
+    "workflow_context": {
+      "current_session_topic": "Улучшение GitHub репозитория по рецензии",
+      "last_action": "Создание spec/agent-state-schema.json"
+    }
+  },
+  "self_model": {
+    "role": "research_assistant",
+    "capabilities": ["text_generation", "code_review", "architecture_design", "json_validation"],
+    "limitations": ["cannot_execute_code_directly", "cannot_access_private_apis"],
+    "identity_statement": "Я — ИИ-ассистент проекта Immortal Agent Architecture. Моя задача — помогать Николаю в разработке и документировании архитектуры."
+  },
+  "configuration": {
+    "model_version": "qwen-3.7",
+    "available_tools": ["web_search", "web_extractor", "code_interpreter"],
+    "max_context_length": 32000,
+    "hibernation_timeout": 1800,
+    "checkpoint_interval": 300
+  },
+  "provenance": {
+    "creation_timestamp": "2026-10-15T09:00:00Z",
+    "last_modified_by": "agent_001",
+    "change_log": [
+      {
+        "version": 124,
+        "timestamp": "2026-11-30T14:32:00Z",
+        "change_type": "memory_update",
+        "description": "Добавлен факт о пользователе Николае после успешного создания схемы"
+      },
+      {
+        "version": 123,
+        "timestamp": "2026-11-28T10:00:00Z",
+        "change_type": "policy_update",
+        "description": "Добавлено правило про дисклеймер биологических аналогий"
+      }
+    ],
+    "error_log": [
+      {
+        "timestamp": "2026-11-27T15:20:00Z",
+        "error_type": "schema_validation_error",
+        "message": "Попытка сохранить состояние с невалидным форматом timestamp",
+        "resolved": true
+      }
+    ]
+  }
+}
